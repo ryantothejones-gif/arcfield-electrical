@@ -1,0 +1,915 @@
+/* ============================================================
+   Arcfield Group — commercial/industrial contractor template
+   ------------------------------------------------------------
+   Second archetype in the library. Where business-template is
+   the friendly residential-trade shape (soft cards, warm accent),
+   this is the corporate B2B contractor shape (ADCO-style):
+   keylines instead of shadows, sharp corners, numbered sections,
+   big condensed uppercase type, ink/paper alternating bands.
+
+   Rebrand the same way as template 1: change the tokens below.
+   ============================================================ */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  /* Brand colours */
+  --ink: #101418;          /* near-black — dark bands, headings */
+  --ink-2: #171c22;        /* slightly lifted dark — cards on dark */
+  --accent: #e63312;       /* signal red — buttons, markers, hovers */
+  --accent-dark: #c22a0e;
+
+  /* Neutrals */
+  --paper: #ffffff;
+  --paper-2: #f2f4f6;      /* alternating light band */
+  --text: #1c232a;
+  --muted: #64707c;
+  --muted-on-dark: #97a4b0;
+  --line: #dde2e7;         /* keylines on light */
+  --line-dark: #2b333b;    /* keylines on dark */
+
+  /* Type — condensed display face is half the personality here */
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-hero: clamp(3rem, 8vw, 6rem);
+  --fs-h2: clamp(2rem, 4.5vw, 3.2rem);
+  --fs-h3: clamp(1.3rem, 2.2vw, 1.7rem);
+
+  /* Layout — deliberately zero radius: everything is drawn with
+     1px keylines, like a technical drawing */
+  --container: 1200px;
+  --header-h: 76px;
+  --topbar-h: 38px;
+}
+
+/* ---------- 2. Reset / base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--paper);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.02;
+  color: var(--ink);
+}
+
+.container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* Dark bands invert their own text colours */
+.band--dark {
+  background: var(--ink);
+  color: #dbe2e8;
+}
+.band--dark h1,
+.band--dark h2,
+.band--dark h3,
+.band--dark h4 {
+  color: #ffffff;
+}
+.band--dark .muted { color: var(--muted-on-dark); }
+.muted { color: var(--muted); }
+
+section { padding-block: 96px; }
+
+/* ---------- 3. Shared components ---------- */
+
+/* Kicker — the small red-square + uppercase label that opens
+   every section. Numbered like drawing revisions: "01 / Divisions" */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+.kicker::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  flex: none;
+}
+
+.section-head {
+  max-width: 720px;
+  margin-bottom: 56px;
+}
+.section-head h2 { font-size: var(--fs-h2); }
+.section-head p { margin-top: 14px; color: var(--muted); }
+.band--dark .section-head p { color: var(--muted-on-dark); }
+
+/* Buttons — rectangles, no radius. Solid red / ghost keyline. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 14px 28px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+.btn--solid {
+  background: var(--accent);
+  color: #fff;
+}
+.btn--solid:hover { background: var(--accent-dark); }
+.btn--ghost {
+  border-color: currentColor;
+  color: var(--ink);
+  background: transparent;
+}
+.band--dark .btn--ghost { color: #fff; }
+.btn--ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.btn .arrow { transition: transform 0.18s; }
+.btn:hover .arrow { transform: translateX(4px); }
+
+/* Hazard stripe — thin diagonal-striped rule used as a section
+   divider accent. Pure CSS, no image. */
+.hazard {
+  height: 8px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--accent) 0 12px,
+    var(--ink) 12px 24px
+  );
+}
+
+/* Scroll-reveal (JS adds .visible via IntersectionObserver).
+   Scoped under .js — set by an inline script in each page's <head> —
+   so content is never hidden when JavaScript is off. main.js also has
+   an 800ms fallback for environments where the observer never fires. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.js .reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- 4. Header ---------- */
+
+/* Slim utility bar: licence + contact. Real contractor sites lead
+   with credentials — builders check the EC number first. */
+.topbar {
+  background: var(--ink);
+  color: var(--muted-on-dark);
+  font-size: 0.82rem;
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+}
+.topbar__inner {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.topbar a:hover { color: #fff; }
+.topbar__links { display: flex; gap: 22px; }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.mainbar {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  transition: box-shadow 0.2s;
+}
+/* JS adds .scrolled once the page moves — shadow only then, so the
+   header sits flush while at the top */
+.site-header.scrolled .mainbar {
+  box-shadow: 0 6px 20px rgba(16, 20, 24, 0.1);
+}
+.mainbar__inner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo__mark {
+  width: 26px;
+  height: 26px;
+  background: var(--accent);
+  /* notched corner = "arc" mark, done with clip-path */
+  clip-path: polygon(0 0, 100% 0, 100% 62%, 62% 100%, 0 100%);
+}
+.logo__text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+.logo__text em {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+.nav a:not(.btn) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  padding-block: 6px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+.nav a:not(.btn):hover { color: var(--accent); }
+.nav a.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.nav__cta { margin-left: 8px; padding: 10px 20px; font-size: 0.95rem; }
+
+/* Hamburger (mobile only) */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 8px;
+}
+.nav-toggle span {
+  width: 26px;
+  height: 2px;
+  background: var(--ink);
+  transition: transform 0.2s, opacity 0.2s;
+}
+/* X animation when open */
+.nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- 5. Hero ---------- */
+
+/* Dark statement hero. The blueprint grid is two crossed
+   linear-gradients — no image needed. */
+.hero {
+  background:
+    linear-gradient(rgba(16, 20, 24, 0.92), rgba(16, 20, 24, 0.97)),
+    linear-gradient(var(--line-dark) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-dark) 1px, transparent 1px);
+  background-color: var(--ink);
+  background-size: auto, 56px 56px, 56px 56px;
+  color: #dbe2e8;
+  padding-block: 120px 0;
+}
+.hero h1 {
+  font-size: var(--fs-hero);
+  color: #fff;
+  max-width: 13ch;
+}
+.hero h1 .accent { color: var(--accent); }
+.hero__lede {
+  margin-top: 26px;
+  max-width: 560px;
+  font-size: 1.15rem;
+  color: var(--muted-on-dark);
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+/* Stat rail along the hero's bottom keyline */
+.hero__stats {
+  margin-top: 88px;
+  border-top: 1px solid var(--line-dark);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.hero__stats > div {
+  padding: 28px 24px;
+  border-right: 1px solid var(--line-dark);
+}
+.hero__stats > div:last-child { border-right: 0; }
+.hero__stats strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.4rem;
+  color: #fff;
+  line-height: 1;
+}
+.hero__stats span {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted-on-dark);
+}
+
+/* Sub-page hero: same language, shorter */
+.page-hero {
+  background:
+    linear-gradient(rgba(16, 20, 24, 0.92), rgba(16, 20, 24, 0.97)),
+    linear-gradient(var(--line-dark) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-dark) 1px, transparent 1px);
+  background-color: var(--ink);
+  background-size: auto, 56px 56px, 56px 56px;
+  color: #dbe2e8;
+  padding-block: 84px;
+}
+.page-hero h1 {
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  color: #fff;
+}
+.page-hero p {
+  margin-top: 16px;
+  max-width: 620px;
+  color: var(--muted-on-dark);
+  font-size: 1.1rem;
+}
+
+/* ---------- 6. Intro split (index "01 / Who we are") ---------- */
+.split {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.split h2 { font-size: var(--fs-h2); }
+.split__body p + p { margin-top: 16px; }
+.split__body .btn { margin-top: 28px; }
+
+/* ---------- 7. Divisions — numbered full-width rows ---------- */
+
+/* Row-based instead of card-based: each division is a keylined
+   row that tints on hover. Reads like a capability index. */
+.divisions { border-top: 1px solid var(--line); }
+.division {
+  display: grid;
+  grid-template-columns: 90px 1.2fr 2fr auto;
+  gap: 32px;
+  align-items: center;
+  padding: 36px 8px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.18s;
+}
+.division:hover { background: var(--paper-2); }
+.division__num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+.division h3 { font-size: var(--fs-h3); }
+.division p { color: var(--muted); font-size: 0.98rem; }
+.division__arrow {
+  font-size: 1.6rem;
+  color: var(--line);
+  transition: color 0.18s, transform 0.18s;
+}
+.division:hover .division__arrow {
+  color: var(--accent);
+  transform: translateX(6px);
+}
+
+/* ---------- 8. Project tiles ---------- */
+
+/* No photography in a template, so each tile's "image" is a CSS
+   duotone block (.ph) with a big condensed monogram — reads as
+   art direction, swaps for a real photo by replacing one div. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.tile {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.18s, transform 0.18s;
+}
+.tile:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+.band--dark .tile {
+  border-color: var(--line-dark);
+  background: var(--ink-2);
+}
+
+.ph {
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: flex-end;
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.ph::after {
+  /* faint diagonal scan-lines over the duotone */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -55deg,
+    rgba(255, 255, 255, 0.05) 0 2px,
+    transparent 2px 9px
+  );
+}
+.ph .mono {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 4.4rem;
+  line-height: 0.9;
+  color: rgba(255, 255, 255, 0.28);
+  text-transform: uppercase;
+}
+/* Duotone variants keyed by sector */
+.ph--steel { background: linear-gradient(160deg, #2e3b48, #16202b); }
+.ph--copper { background: linear-gradient(160deg, #5a3226, #1f1410); }
+.ph--slate { background: linear-gradient(160deg, #3a4148, #14181c); }
+.ph--redline { background: linear-gradient(160deg, #7e2113, #200a06); }
+
+.tile__body { padding: 22px; flex: 1; }
+.tile__tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 3px 10px;
+  margin-bottom: 14px;
+}
+.tile__body h3 { font-size: 1.35rem; }
+.tile__meta {
+  margin-top: 8px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.band--dark .tile__meta { color: var(--muted-on-dark); }
+
+/* ---------- 9. Stats band (animated counters) ---------- */
+.stats-band { padding-block: 84px; }
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--line-dark);
+}
+.stats-grid > div {
+  padding: 40px 28px;
+  border-right: 1px solid var(--line-dark);
+}
+.stats-grid > div:last-child { border-right: 0; }
+.stats-grid strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  color: #fff;
+  line-height: 1;
+}
+.stats-grid strong .unit { color: var(--accent); }
+.stats-grid span {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted-on-dark);
+}
+
+/* ---------- 10. HSEQ / certification strip ---------- */
+.certs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 48px;
+}
+.cert {
+  border: 1px solid var(--line);
+  padding: 30px 26px;
+}
+.cert__iso {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.9rem;
+  color: var(--ink);
+  line-height: 1;
+}
+.cert__iso small {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.cert p { margin-top: 12px; font-size: 0.95rem; color: var(--muted); }
+
+/* ---------- 11. Client wordmark strip ---------- */
+.clients {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 28px 40px;
+  align-items: center;
+  opacity: 0.55;
+}
+.clients span {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+}
+
+/* ---------- 12. CTA band ---------- */
+.cta-band {
+  background: var(--accent);
+  color: #fff;
+  padding-block: 76px;
+}
+.cta-band__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+.cta-band h2 {
+  color: #fff;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  max-width: 18ch;
+}
+.cta-band .btn--ghost { color: #fff; }
+.cta-band .btn--ghost:hover {
+  background: #fff;
+  color: var(--accent);
+  border-color: #fff;
+}
+
+/* ---------- 13. Projects page: filter ---------- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 48px;
+}
+.filter-btn {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+.filter-btn.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+/* JS toggles .hidden; the fade is handled by re-triggering .reveal */
+.tile.hidden { display: none; }
+
+/* ---------- 14. Capabilities page ---------- */
+.cap-block {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 56px;
+  padding-block: 72px;
+  border-bottom: 1px solid var(--line);
+}
+.cap-block:last-of-type { border-bottom: 0; }
+.cap-block__head .kicker { margin-bottom: 12px; }
+.cap-block__head h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); }
+.cap-block__head p { margin-top: 14px; color: var(--muted); }
+.scope-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 28px;
+  align-content: start;
+}
+.scope-list li {
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  font-size: 0.98rem;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+.scope-list li::before {
+  content: "▸";
+  color: var(--accent);
+  flex: none;
+}
+
+.sectors {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.sector {
+  border: 1px solid var(--line-dark);
+  background: var(--ink-2);
+  padding: 30px 26px;
+}
+.sector h3 { font-size: 1.3rem; }
+.sector p { margin-top: 10px; font-size: 0.95rem; color: var(--muted-on-dark); }
+
+/* ---------- 15. About page ---------- */
+.values {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+.value {
+  border-top: 3px solid var(--accent);
+  background: var(--paper);
+  border-inline: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 28px 24px;
+}
+.value h3 { font-size: 1.25rem; }
+.value p { margin-top: 10px; font-size: 0.95rem; color: var(--muted); }
+
+.timeline { border-left: 2px solid var(--line); }
+.timeline li {
+  position: relative;
+  padding: 0 0 36px 36px;
+}
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+}
+.timeline strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  display: block;
+}
+.timeline p { color: var(--muted); margin-top: 4px; }
+
+/* ---------- 16. Contact page ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.form-grid .full { grid-column: 1 / -1; }
+.field label {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  font: inherit;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--text);
+  transition: border-color 0.15s;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.field textarea { resize: vertical; min-height: 140px; }
+
+.form-note {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border: 1px solid var(--accent);
+  color: var(--accent-dark);
+  font-size: 0.95rem;
+  display: none;
+}
+.form-note.show { display: block; }
+
+.info-card {
+  border: 1px solid var(--line);
+  padding: 30px 28px;
+}
+.info-card + .info-card { margin-top: 24px; }
+.info-card h3 { font-size: 1.2rem; margin-bottom: 14px; }
+.info-card p { color: var(--muted); font-size: 0.98rem; }
+.info-card p + p { margin-top: 8px; }
+.info-card strong { color: var(--ink); }
+
+/* ---------- 17. Footer ---------- */
+.footer {
+  background: var(--ink);
+  color: var(--muted-on-dark);
+  padding-top: 72px;
+  font-size: 0.95rem;
+}
+.footer__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.4fr;
+  gap: 48px;
+  padding-bottom: 56px;
+}
+.footer h4 {
+  color: #fff;
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+  margin-bottom: 18px;
+}
+.footer a:hover { color: #fff; }
+.footer li + li { margin-top: 10px; }
+.footer .logo__text { color: #fff; }
+.footer .logo { margin-bottom: 18px; }
+.footer__legal {
+  border-top: 1px solid var(--line-dark);
+  padding-block: 22px;
+  font-size: 0.82rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  justify-content: space-between;
+}
+
+/* ---------- 18. Responsive ---------- */
+@media (max-width: 960px) {
+  section { padding-block: 68px; }
+
+  .split,
+  .contact-grid,
+  .cap-block { grid-template-columns: 1fr; gap: 40px; }
+
+  .tiles,
+  .certs,
+  .sectors { grid-template-columns: 1fr 1fr; }
+
+  .values { grid-template-columns: 1fr 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .stats-grid > div { border-bottom: 1px solid var(--line-dark); }
+  .footer__grid { grid-template-columns: 1fr 1fr; }
+
+  .division {
+    grid-template-columns: 60px 1fr auto;
+  }
+  .division p { display: none; } /* keep rows scannable on tablet */
+}
+
+@media (max-width: 680px) {
+  .topbar__links a:last-child { display: none; }
+
+  /* Mobile nav: slide-down panel under the header */
+  .nav {
+    position: fixed;
+    top: calc(var(--topbar-h) + var(--header-h));
+    left: 0;
+    right: 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 24px 24px;
+    transform: translateY(-8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.2s, opacity 0.2s, visibility 0.2s;
+  }
+  .nav.open {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+  }
+  .nav a:not(.btn) {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav__cta { margin: 18px 0 0; justify-content: center; }
+  .nav-toggle { display: flex; }
+
+  .hero { padding-top: 72px; }
+  .hero__stats { grid-template-columns: 1fr; }
+  .hero__stats > div {
+    border-right: 0;
+    border-bottom: 1px solid var(--line-dark);
+  }
+
+  .tiles,
+  .certs,
+  .sectors,
+  .values,
+  .stats-grid,
+  .form-grid,
+  .footer__grid { grid-template-columns: 1fr; }
+
+  .scope-list { grid-template-columns: 1fr; }
+
+  .division {
+    grid-template-columns: 44px 1fr auto;
+    padding-block: 24px;
+    gap: 16px;
+  }
+
+  .clients { justify-content: flex-start; }
+}

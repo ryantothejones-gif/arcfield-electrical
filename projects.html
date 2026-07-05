@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Arcfield Group</title>
+  <meta name="description" content="Selected commercial, industrial, health and education projects delivered by Arcfield Group across Western Australia.">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <div class="topbar">
+      <div class="container topbar__inner">
+        <span>EC 101984 &nbsp;·&nbsp; NECA Member &nbsp;·&nbsp; ISO 9001 / 45001 / 14001</span>
+        <div class="topbar__links">
+          <a href="tel:0894001200">(08) 9400 1200</a>
+          <a href="mailto:tenders@arcfieldgroup.com.au">tenders@arcfieldgroup.com.au</a>
+        </div>
+      </div>
+    </div>
+    <div class="mainbar">
+      <div class="container mainbar__inner">
+        <a class="logo" href="index.html" aria-label="Arcfield Group home">
+          <span class="logo__mark"></span>
+          <span class="logo__text">ARCFIELD<em>GROUP</em></span>
+        </a>
+        <nav class="nav" id="nav">
+          <a href="index.html">Home</a>
+          <a href="capabilities.html">Capabilities</a>
+          <a href="projects.html" class="active">Projects</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="contact.html" class="btn btn--solid nav__cta">Start a tender</a>
+        </nav>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <p class="kicker">Projects</p>
+      <h1>Delivered, not just tendered</h1>
+      <p>A selection from 240+ completed contracts. References from head contractors available on request.</p>
+    </div>
+  </section>
+  <div class="hazard"></div>
+
+  <!-- ============ Filterable portfolio ============
+       Each tile carries a data-category attribute; the filter
+       buttons show/hide tiles by matching against it (js/main.js). -->
+  <section>
+    <div class="container">
+
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="commercial">Commercial</button>
+        <button class="filter-btn" data-filter="industrial">Industrial</button>
+        <button class="filter-btn" data-filter="health-education">Health &amp; Education</button>
+        <button class="filter-btn" data-filter="fitout">Fit-out</button>
+      </div>
+
+      <div class="tiles" id="projectGrid">
+
+        <article class="tile reveal" data-category="commercial">
+          <div class="ph ph--steel"><span class="mono">QT</span></div>
+          <div class="tile__body">
+            <span class="tile__tag">Commercial</span>
+            <h3>Quayside Tower</h3>
+            <p class="tile__meta">Perth CBD · 32-storey office · $14.2M electrical package · Hartline Builders</p>
+          </div>
+        </article>
+
+        <article class="tile reveal" data-category="industrial">
+          <div class="ph ph--copper"><span class="mono">KD</span></div>
+          <div class="tile__body">
+            <span class="tile__tag">Industrial</span>
+            <h3>Kwinana Distribution Hub</h3>
+            <p class="tile__meta">Kwinana · 68,000m² logistics facility · HV reticulation · BuiltForm</p>
+          </div>
+        </article>
+
+        <article class="tile reveal" data-category="health-education">
+          <div class="ph ph--slate"><span class="mono">SH</span></div>
+          <div class="tile__body">
+            <span class="tile__tag">Health</span>
+            <h3>St Helier's Private Hospital</h3>
+            <p class="tile__meta">Murdoch · 180-bed expansion · Electrical, comms &amp; fire · Coastwest</p>
+          </div>
+        </article>
+
+        <article class="tile reveal" data-category="commercial">
+          <div class="ph ph--redline"><span class="mono">MW</span></div>
+          <div class="tile__body">
+            <span class="tile__tag">Commercial</span>
+            <h3>Marlston Wharf Precinct</h3>
+            <p class="tile__meta">Bunbury · Mixed-use waterfront · Stage 1 &amp; 2 · Meridian Developments</p>
+          </div>
+        </article>
+
+        <article class="tile reveal" data-category="industrial">
+          <div class="ph ph--slate"><span class="mono">GP</span></div>
+          <div class="tile__body">
+            <span class="tile__tag">Industrial</span>
+            <h3>Gnangara Processing Plant</h3>
+            <p class="tile__meta">Gnangara · Food manufacturing · MCC &amp; motor control upgrade</p>
+          </div>
+        </article>
+
+        <article class="tile reveal" data-category="health-education">
+          <div class="ph ph--steel"><span class="mono">BC</span></div>
+          <div class="tile__body">
+            <span class="tile__tag">Education</span>
+            <h3>Baldivis College Stage 3</h3>
+            <p class="tile__meta">Baldivis · 12 new teaching blocks · Delivered across two term breaks</p>
+          </div>
+        </article>
+
+        <article class="tile reveal" data-category="fitout">
+          <div class="ph ph--copper"><span class="mono">AV</span></div>
+          <div class="tile__body">
+            <span class="tile__tag">Fit-out</span>
+            <h3>Avalon House Levels 8–14</h3>
+            <p class="tile__meta">Perth CBD · Law firm tenancy · Lighting, AV &amp; access control</p>
+          </div>
+        </article>
+
+        <article class="tile reveal" data-category="fitout">
+          <div class="ph ph--slate"><span class="mono">NR</span></div>
+          <div class="tile__body">
+            <span class="tile__tag">Fit-out</span>
+            <h3>Northbridge Rooftop Hospitality</h3>
+            <p class="tile__meta">Northbridge · Bar &amp; kitchen fit-out · Full services coordination</p>
+          </div>
+        </article>
+
+        <article class="tile reveal" data-category="commercial">
+          <div class="ph ph--steel"><span class="mono">SC</span></div>
+          <div class="tile__body">
+            <span class="tile__tag">Commercial</span>
+            <h3>Stirling Cross Retail</h3>
+            <p class="tile__meta">Stirling · Neighbourhood centre · Base build + 14 tenancies</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-band__inner">
+      <h2>Want a reference for a project like yours?</h2>
+      <a class="btn btn--ghost" href="contact.html">Get in touch <span class="arrow">→</span></a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a class="logo" href="index.html">
+          <span class="logo__mark"></span>
+          <span class="logo__text">ARCFIELD<em>GROUP</em></span>
+        </a>
+        <p>Commercial &amp; industrial electrical contracting for Western Australia's leading builders, developers and asset owners.</p>
+      </div>
+      <div>
+        <h4>Divisions</h4>
+        <ul>
+          <li><a href="capabilities.html#electrical">Electrical</a></li>
+          <li><a href="capabilities.html#communications">Communications</a></li>
+          <li><a href="capabilities.html#fire">Fire Services</a></li>
+          <li><a href="capabilities.html#service">Service &amp; Maintenance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="about.html#hseq">HSEQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Unit 4 / 12 Meliador Way,<br>Midvale WA 6056</li>
+          <li><a href="tel:0894001200">(08) 9400 1200</a></li>
+          <li><a href="mailto:tenders@arcfieldgroup.com.au">tenders@arcfieldgroup.com.au</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__legal">
+      <span>© <span id="year"></span> Arcfield Group Pty Ltd · ABN 40 000 000 000 · EC 101984</span>
+      <span>Fictional business — template for demonstration.</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

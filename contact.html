@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Arcfield Group</title>
+  <meta name="description" content="Start a tender with Arcfield Group. Send drawings, request references or reach our 24/7 breakdown desk.">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <div class="topbar">
+      <div class="container topbar__inner">
+        <span>EC 101984 &nbsp;·&nbsp; NECA Member &nbsp;·&nbsp; ISO 9001 / 45001 / 14001</span>
+        <div class="topbar__links">
+          <a href="tel:0894001200">(08) 9400 1200</a>
+          <a href="mailto:tenders@arcfieldgroup.com.au">tenders@arcfieldgroup.com.au</a>
+        </div>
+      </div>
+    </div>
+    <div class="mainbar">
+      <div class="container mainbar__inner">
+        <a class="logo" href="index.html" aria-label="Arcfield Group home">
+          <span class="logo__mark"></span>
+          <span class="logo__text">ARCFIELD<em>GROUP</em></span>
+        </a>
+        <nav class="nav" id="nav">
+          <a href="index.html">Home</a>
+          <a href="capabilities.html">Capabilities</a>
+          <a href="projects.html">Projects</a>
+          <a href="about.html">About</a>
+          <a href="contact.html" class="active">Contact</a>
+          <a href="contact.html" class="btn btn--solid nav__cta">Start a tender</a>
+        </nav>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <p class="kicker">Contact</p>
+      <h1>Start a tender</h1>
+      <p>Send us the drawings and the program. Estimating turns most packages around inside ten working days.</p>
+    </div>
+  </section>
+  <div class="hazard"></div>
+
+  <section>
+    <div class="container contact-grid">
+
+      <!-- ============ Tender enquiry form ============
+           Static template: JS intercepts submit and shows a note.
+           To make it live, point it at a form service (e.g. Formspree)
+           by setting action="https://formspree.io/f/YOUR_ID" method="POST"
+           and removing the preventDefault in js/main.js. -->
+      <div class="reveal">
+        <p class="kicker">Tender enquiry</p>
+        <form id="contactForm" class="form-grid" novalidate>
+          <div class="field">
+            <label for="name">Name *</label>
+            <input type="text" id="name" name="name" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="company">Company *</label>
+            <input type="text" id="company" name="company" required autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel">
+          </div>
+          <div class="field full">
+            <label for="type">Enquiry type</label>
+            <select id="type" name="type">
+              <option>Tender / package pricing</option>
+              <option>Design &amp; construct</option>
+              <option>Service &amp; maintenance</option>
+              <option>Careers</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="message">Project details *</label>
+            <textarea id="message" name="message" required placeholder="Project name, location, program dates, package scope…"></textarea>
+          </div>
+          <div class="full">
+            <button type="submit" class="btn btn--solid">Send enquiry <span class="arrow">→</span></button>
+            <p class="form-note" id="formNote"></p>
+          </div>
+        </form>
+      </div>
+
+      <!-- ============ Contact details ============ -->
+      <div class="reveal">
+        <div class="info-card">
+          <h3>Head office</h3>
+          <p><strong>Arcfield Group Pty Ltd</strong></p>
+          <p>Unit 4 / 12 Meliador Way,<br>Midvale WA 6056</p>
+          <p>Mon–Fri 7:00am – 4:30pm</p>
+        </div>
+        <div class="info-card">
+          <h3>Direct lines</h3>
+          <p><strong>Tenders &amp; estimating</strong><br><a href="mailto:tenders@arcfieldgroup.com.au">tenders@arcfieldgroup.com.au</a></p>
+          <p><strong>General</strong><br><a href="tel:0894001200">(08) 9400 1200</a></p>
+          <p><strong>24/7 breakdown desk</strong><br><a href="tel:0894001299">(08) 9400 1299</a></p>
+        </div>
+        <div class="info-card">
+          <h3>Credentials</h3>
+          <p>EC 101984 · ABN 40 000 000 000</p>
+          <p>NECA member · Triple ISO certified</p>
+          <p>Service area: Perth metro &amp; regional WA</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a class="logo" href="index.html">
+          <span class="logo__mark"></span>
+          <span class="logo__text">ARCFIELD<em>GROUP</em></span>
+        </a>
+        <p>Commercial &amp; industrial electrical contracting for Western Australia's leading builders, developers and asset owners.</p>
+      </div>
+      <div>
+        <h4>Divisions</h4>
+        <ul>
+          <li><a href="capabilities.html#electrical">Electrical</a></li>
+          <li><a href="capabilities.html#communications">Communications</a></li>
+          <li><a href="capabilities.html#fire">Fire Services</a></li>
+          <li><a href="capabilities.html#service">Service &amp; Maintenance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="about.html#hseq">HSEQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Unit 4 / 12 Meliador Way,<br>Midvale WA 6056</li>
+          <li><a href="tel:0894001200">(08) 9400 1200</a></li>
+          <li><a href="mailto:tenders@arcfieldgroup.com.au">tenders@arcfieldgroup.com.au</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__legal">
+      <span>© <span id="year"></span> Arcfield Group Pty Ltd · ABN 40 000 000 000 · EC 101984</span>
+      <span>Fictional business — template for demonstration.</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

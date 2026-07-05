@@ -1,0 +1,9 @@
+# OS / editor cruft — never belongs in a repo
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Local editor settings
+.vscode/
+.idea/
